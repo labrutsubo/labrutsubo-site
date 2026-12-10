@@ -5,6 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>らぼるつぼ LabRutsubo</title>
 <meta name="description" content="もっとわくわくする人間社会を。らぼるつぼ（LabRutsubo）は、市民が相互に作用し、自分で活動を始められる条件を整えて、本当にそんな社会があり得るのかを確かめるプロジェクトです。">
+<link rel="canonical" href="https://labrutsubo.jp/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="らぼるつぼ LabRutsubo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="らぼるつぼ LabRutsubo｜もっとわくわくする人間社会を。">
+<meta property="og:description" content="もっとわくわくする人間社会を。らぼるつぼ（LabRutsubo）は、市民が相互に作用し、自分で活動を始められる条件を整えて、本当にそんな社会があり得るのかを確かめるプロジェクトです。">
+<meta property="og:url" content="https://labrutsubo.jp/">
+<meta property="og:image" content="https://labrutsubo.jp/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="らぼるつぼ LabRutsubo — もっとわくわくする人間社会を。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="らぼるつぼ LabRutsubo｜もっとわくわくする人間社会を。">
+<meta name="twitter:description" content="もっとわくわくする人間社会を。らぼるつぼ（LabRutsubo）は、市民が相互に作用し、自分で活動を始められる条件を整えて、本当にそんな社会があり得るのかを確かめるプロジェクトです。">
+<meta name="twitter:image" content="https://labrutsubo.jp/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://labrutsubo.jp/#org","name":"らぼるつぼ","alternateName":"LabRutsubo","url":"https://labrutsubo.jp/","logo":"https://labrutsubo.jp/icon-512.png","email":"contact@labrutsubo.jp","founder":{"@type":"Person","name":"武田朋也","url":"https://tooooomoya.github.io"}},{"@type":"WebSite","@id":"https://labrutsubo.jp/#website","url":"https://labrutsubo.jp/","name":"らぼるつぼ LabRutsubo","inLanguage":"ja","publisher":{"@id":"https://labrutsubo.jp/#org"}}]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,12 +47,19 @@
     font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
     color: var(--body);
     background-color: #f7f7f5;
-    background-image: radial-gradient(#e3e3df 1px, transparent 1px);
-    background-size: 22px 22px;
     line-height: 1.9;
     font-size: 0.95rem;
     padding-left: var(--sidebar-w);
     -webkit-font-smoothing: antialiased;
+  }
+
+  #net {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
   }
 
   /* ---------- Sidebar ---------- */
@@ -92,7 +123,22 @@
   }
   .resume-section:first-of-type { min-height: 100vh; }
   .resume-section:last-of-type { border-bottom: none; }
-  .section-content { width: 100%; }
+  .section-content { width: 100%; position: relative; isolation: isolate; }
+  /* soft frosted patch behind text so the network never fights the copy */
+  .section-content::before {
+    content: "";
+    position: absolute;
+    inset: -1.5rem -2rem;
+    z-index: -1;
+    background: rgba(247, 247, 245, 0.30);
+    -webkit-backdrop-filter: blur(1px);
+    backdrop-filter: blur(1px);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    mask-composite: intersect;
+    pointer-events: none;
+  }
   .section-label {
     display: block;
     font-family: "Jost", sans-serif;
@@ -126,9 +172,9 @@
     letter-spacing: 0.05em;
   }
   .subheading {
-    font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", serif;
+    font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
     font-size: 1.05rem;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.05em;
     color: var(--body);
     line-height: 1.8;
@@ -272,6 +318,7 @@
 </style>
 </head>
 <body>
+<canvas id="net" aria-hidden="true"></canvas>
 
 <!-- Sidebar -->
 <aside class="sidebar">
@@ -298,9 +345,9 @@
 <section class="resume-section" id="about">
   <div class="section-content">
     <h1>らぼるつぼ <span style="font-family:'Jost',sans-serif; font-size:0.55em; font-weight:500; letter-spacing:0.12em; color:#999;">LabRutsubo</span></h1>
-    <div class="subheading">もっとわくわくする人間社会を。</div>
-    <p class="lead">誰もが夢を語り合い、互いに作用し合う中で、熱量に溢れてめちゃくちゃに文化が創発する社会は、きっと面白い。</p>
-    <p>市民が相互に作用し合い、活動を起こせる条件——人、場所、資源——を整えて、本当にそんな社会があり得るのかを確かめるプロジェクト。</p>
+    <div class="subheading">わくわくする人間社会を残す</div>
+    <p class="lead">誰もが夢を語り合って熱量に溢れてめちゃくちゃに文化が創発する社会はきっと面白い。</p>
+    <p>市民が相互に作用し合い活動を起こせる条件——人、場所、資源——を整えて、本当にそんな社会があり得るのかを確かめるプロジェクト。</p>
   </div>
 </section>
 
@@ -310,15 +357,12 @@
     <span class="section-label">Vision</span>
     <h2>目指す形</h2>
     
-    <p>仕事でも、余暇でもない、主体的な活動を人生のもっと中心にしたい。その活動を駆動するのは、お金や人気よりも、おもしろいと思う好奇心と熱量であってほしい。</p>
+    <p>仕事でも余暇でもない、主体的な活動を人生のもっと中心にしたい。その活動を駆動するのはお金や人気よりも、おもしろいと思う好奇心と熱量であってほしい。</p>
 
-    <p>わたしたちは、人間の多様な好奇心とそれに対する熱量が、共感をもとに繋がり、文化を推し進めていく過程の土壌となるプラットフォームの構築を目指します。</p>
+    <p>わたしたちは人間の多様な好奇心とそれに対する熱量が、共感をもとに繋がり、文化を推し進めていく過程の土壌となるプラットフォームの構築を目指します。</p>
 
-    <p>オンラインでのコミュニケーションが、オフラインでの活動を活性化する仕組みをデザインします。</p>
+    <p>そのためにも、オンラインでのコミュニケーションが、オフラインでの活動を活性化する仕組みをデザインします。</p>
 
-    <blockquote>
-      他者との関わりをデザインして、あらゆる人生の活動を駆動するプラットフォーム
-    </blockquote>
   </div>
 </section>
 
@@ -328,21 +372,16 @@
     <span class="section-label">Background</span>
     <h2>背景</h2>
 
-    <p>夢や理想より本音を、可能性よりも損得を語る”現実性”は、閉塞感漂う現代において賢い選択であり、唯一の選択なのかもしれません。</p>
-    
     <p>人間の有能さは人間の特権ではなくなり、労働が代替されはじめた現代において、わたしたち人間に残されるのは、最適化された生活の中で適度に欲望を満たし続けるサイクルを消費することだけなのでしょうか。</p>
     
-    <p>わたしたち人間は、もっとおもしろいはずです。</p>
+    <p>わたしたち人間はもっとおもしろいはずです。</p>
     
     <p>例えば日本には、能や茶道をはじめ、何かの役に立つわけでもないけれど、長い間それに共感した人々が驚くほどの時間と情熱を注いできた文化があります。ある人から見れば、それはわけの分からないことかもしれませんが、そんな非合理的だけれどエネルギッシュな多様性にこそ人間社会のおもしろさがあるのではないでしょうか。</p>
-    
-    <p>楽観的で非現実的なこうしたアイディアは、忙しい労働社会では諦められていたのかもしれないけれど、今、”人間とは何なのか”と問い直されている現代の人々に、もう一度この人間のおもしろさを試してほしい。</p>
-    
+
     <p>暗い将来像を議論するよりも、わくわくする社会を残すために、少しでも良いからそういう場所を作りたい。</p>
 
     <p>多様な人間が集うからこそ、1人では思いつかなかったことがはじまる。デジタルとリアル、双方の空間を設計することで、地域にそんな場所をつくれないかと考えています。</p>
 
-    <p>そんな小さな社会実験です。</p>
    </div>
 </section>
 
@@ -350,12 +389,12 @@
 <section class="resume-section" id="values">
   <div class="section-content">
     <span class="section-label">Values</span>
-    <h2>原則</h2>
+    <h2>価値</h2>
 
     <ul class="principles">
-      <li><strong>情熱と共感</strong>活動を駆動する人間の衝動と、活動を持続させる他者への理解。</li>
-      <li><strong>後から修正できる余地</strong>仕組みや決めごとは、固定化されたものではなく、今の担い手に合わせて直すことができる変化物。</li>
-      <li><strong>永続よりも刹那</strong>活動は永続するものではなく、一時的な祭りで良い。刹那、刹那も繋がれば刹那でなくなる。</li>
+      <li><strong>情熱と共感</strong>: 活動を駆動する人間の衝動と、活動を持続させる他者への理解。</li>
+      <li><strong>後から修正できる余地</strong>: 仕組みや決めごとは、固定化されたものではなく、今の担い手に合わせて直すことができる変化物。</li>
+      <li><strong>永続よりも刹那</strong>: 活動は永続するものではなく、一時的な祭りで良い。刹那、刹那も繋がれば刹那でなくなる。</li>
     </ul>
   </div>
 </section>
@@ -481,6 +520,182 @@
       }
     });
   })();
+</script>
+
+<script>
+/* Background: lattice of nodes, edges rewire over time. Communities are not preset:
+   they are detected on the live graph (label propagation) and colored once found. */
+(function () {
+  var cv = document.getElementById('net');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var GAP = 22, R = 3;                 // grid gap, local radius (cells)
+  var MINC = 5;                        // smaller groups stay uncolored
+  var reduce = false;   // always animate, even with reduced-motion set
+  var W, H, cols, rows, dpr, N, edges, adj;
+  var label, size, dh, ds, th, ts;     // detected label, label size, displayed/target hue & color strength
+
+  function rnd(n) { return (Math.random() * n) | 0; }
+  // ukiyo-e inspired hues: 藍 indigo, 朱 vermilion, 松葉 pine, 黄土 ochre, 江戸紫 violet, 浅葱 teal, 茶 umber
+  var PAL = [218, 8, 150, 38, 272, 186, 24];
+  function hueOf(l) { return PAL[((l * 2654435761) >>> 0) % PAL.length]; }   // stable per label
+
+  function buildAdj(minAl) {
+    adj = new Array(N);
+    for (var i = 0; i < N; i++) adj[i] = [];
+    for (var j = 0; j < edges.length; j++) {
+      var e = edges[j];
+      if (e.al < minAl || e.dir < 0) continue;
+      adj[e.a].push(e.b); adj[e.b].push(e.a);
+    }
+  }
+
+  function within(a, b, r) {
+    return Math.abs((a % cols) - (b % cols)) <= r && Math.abs(((a / cols) | 0) - ((b / cols) | 0)) <= r;
+  }
+
+  function partner(a) {
+    var ax = a % cols, ay = (a / cols) | 0, na = adj[a];
+    for (var t = 0; t < 12; t++) {
+      var b;
+      if (Math.random() < 0.03) {          // occasional long-range shortcut
+        var r = R * 4;
+        var bx = ax + rnd(2 * r + 1) - r, by = ay + rnd(2 * r + 1) - r;
+        if (bx < 0 || by < 0 || bx >= cols || by >= rows) continue;
+        b = by * cols + bx;
+      } else if (na.length && Math.random() < 0.8) {   // triadic closure: friend of a friend
+        var m = na[rnd(na.length)], nm = adj[m];
+        if (!nm.length) continue;
+        b = nm[rnd(nm.length)];
+        if (!within(a, b, R * 2)) continue;
+      } else {                              // plain local link
+        var bx2 = ax + rnd(2 * R + 1) - R, by2 = ay + rnd(2 * R + 1) - R;
+        if (bx2 < 0 || by2 < 0 || bx2 >= cols || by2 >= rows) continue;
+        b = by2 * cols + bx2;
+      }
+      if (b !== a) return b;
+    }
+    return -1;
+  }
+
+  // label propagation sweep over a fraction of nodes; hysteresis keeps labels (and colors) from flickering
+  function detect(frac, sticky, minAl) {
+    buildAdj(minAl === undefined ? 0.3 : minAl);
+    var cnt = {};
+    var n = Math.ceil(N * frac);
+    for (var s = 0; s < n; s++) {
+      var i = rnd(N), na = adj[i];
+      if (!na.length) continue;
+      cnt = {};
+      var best = label[i], bw = 0;
+      for (var k = 0; k < na.length; k++) { var l = label[na[k]]; cnt[l] = (cnt[l] || 0) + 1; }
+      var cur = cnt[label[i]] || 0;
+      for (var key in cnt) { if (cnt[key] > bw) { bw = cnt[key]; best = +key; } }
+      if (best !== label[i] && bw > cur * sticky + 0.5) label[i] = best;
+    }
+    size = {};
+    for (var q = 0; q < N; q++) size[label[q]] = (size[label[q]] || 0) + 1;
+    for (var p = 0; p < N; p++) {
+      var big = size[label[p]] >= MINC && adj[p].length > 0;
+      ts[p] = big ? 1 : 0; th[p] = hueOf(label[p]);
+    }
+  }
+
+  function build() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(W / GAP) + 1; rows = Math.ceil(H / GAP) + 1;
+    N = cols * rows;
+    label = new Int32Array(N); size = {};
+    dh = new Float32Array(N); ds = new Float32Array(N); th = new Float32Array(N); ts = new Float32Array(N);
+    for (var i = 0; i < N; i++) label[i] = i;
+    edges = [];
+    adj = new Array(N); for (var z = 0; z < N; z++) adj[z] = [];
+    var M = Math.round(N * 0.9);
+    for (var e = 0; e < M; e++) {
+      var a = rnd(N), b = partner(a);
+      if (b >= 0) edges.push({ a: a, b: b, al: reduce ? 1 : Math.random(), dir: 1, hot: 0, s: 0 });
+    }
+    // warm-up: let clusters form by closure, then detect before the first frame
+    for (var r = 0; r < 80; r++) {
+      buildAdj(0);
+      for (var j = 0; j < edges.length; j++) {
+        if (Math.random() < 0.5) { var nb = partner(edges[j].a); if (nb >= 0) edges[j].b = nb; }
+      }
+    }
+    for (var d = 0; d < 60; d++) detect(1, 1, 0);
+    for (var p = 0; p < N; p++) { dh[p] = th[p]; ds[p] = ts[p]; }
+    for (var u = 0; u < edges.length; u++) edges[u].s = label[edges[u].a] === label[edges[u].b] ? 1 : 0;
+    draw();
+  }
+
+  function step() {
+    buildAdj(0);
+    // rewire: fade out a few edges, reattach when invisible (new links favor friends of friends)
+    var nr = Math.ceil(edges.length * 0.003);
+    for (var i = 0; i < nr; i++) { var q = edges[rnd(edges.length)]; if (q.dir === 0) q.dir = -1; }
+    for (var j = 0; j < edges.length; j++) {
+      var e = edges[j];
+      e.al += e.dir * 0.03;
+      if (e.hot > 0) e.hot -= 0.015;
+      if (e.al >= 1) { e.al = 1; e.dir = 0; }
+      else if (e.al <= 0) {
+        var b = partner(e.a);
+        if (b >= 0) { e.b = b; e.al = 0; e.dir = 1; e.hot = 1; }
+        else { e.a = rnd(N); e.al = 0; e.dir = 1; }
+      }
+    }
+    // detection runs slowly, with hysteresis; colors then ease toward the result
+    if ((frame % 6) === 0) detect(0.25, 1.4);
+    for (var n = 0; n < N; n++) {
+      ds[n] += (ts[n] - ds[n]) * 0.04;
+      if (ds[n] < 0.04) dh[n] = th[n];
+      else { var dd = ((th[n] - dh[n] + 540) % 360) - 180; dh[n] = (dh[n] + dd * 0.08 + 360) % 360; }
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1;
+    for (var j = 0; j < edges.length; j++) {
+      var e = edges[j];
+      if (e.al <= 0.01) continue;
+      e.s += ((label[e.a] === label[e.b] ? 1 : 0) - e.s) * 0.08;
+      var c = e.s * Math.min(ds[e.a], ds[e.b]), k = e.al * (1 + 2.5 * Math.max(e.hot, 0));
+      ctx.strokeStyle = 'hsla(' + dh[e.a].toFixed(0) + ',' + (42 * c).toFixed(0) + '%,' + (55 - 17 * c).toFixed(0) + '%,' + ((0.06 + 0.06 * c) * k).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.moveTo((e.a % cols) * GAP + .5, ((e.a / cols) | 0) * GAP + .5);
+      ctx.lineTo((e.b % cols) * GAP + .5, ((e.b / cols) | 0) * GAP + .5);
+      ctx.stroke();
+    }
+    for (var i = 0; i < N; i++) {
+      ctx.fillStyle = 'hsla(' + dh[i].toFixed(0) + ',' + (38 * ds[i]).toFixed(0) + '%,' + (58 - 14 * ds[i]).toFixed(0) + '%,0.40)';
+      ctx.fillRect((i % cols) * GAP - .5, ((i / cols) | 0) * GAP - .5, 2, 2);
+    }
+  }
+
+  var frame = 0, last = 0, running = true;
+  function loop(t) {
+    if (!running) return;
+    requestAnimationFrame(loop);
+    if (t - last < 40) return;   // ~25fps
+    last = t; frame++;
+    step(); draw();
+  }
+
+  build();
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
+  if (!reduce) {
+    requestAnimationFrame(loop);
+    document.addEventListener('visibilitychange', function () {
+      running = !document.hidden;
+      if (running) requestAnimationFrame(loop);
+    });
+  }
+})();
 </script>
 </body>
 </html>
